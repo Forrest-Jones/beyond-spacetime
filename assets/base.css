@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,"Noto Sans",sans-serif;color:#e9e9ff;overflow:hidden;background:radial-gradient(1000px 700px at 85% 0%,#2a1460 0,transparent 60%),radial-gradient(900px 700px at 0% 100%,#05324a 0,transparent 60%),#070718;position:relative}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 80%,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 70% 30%,#fff,transparent),radial-gradient(1px 1px at 90% 70%,#cfd8ff,transparent),radial-gradient(1px 1px at 50% 50%,#fff,transparent),radial-gradient(1.3px 1.3px at 20% 60%,#fff,transparent),radial-gradient(1px 1px at 80% 10%,#fff,transparent);background-size:260px 260px;opacity:.6}
+.grad{background:linear-gradient(90deg,#00e5ff,#7c5cff 50%,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:#00e5ff;text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+.chip{display:inline-block;border:1px solid rgba(140,140,255,.35);background:rgba(22,22,58,.7);border-radius:999px;font-weight:700}
+.chip b{color:#ffd166}
+.frame{border:1px solid rgba(140,140,255,.3);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(124,92,255,.35)}

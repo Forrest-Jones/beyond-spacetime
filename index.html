@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beyond Space-Time · Explore the shapes that compute particle physics</title>
+<meta name="description" content="An interactive, scientifically honest explorer of positive geometry and the amplituhedron: drag a shape, watch spurious terms cancel, and see why one geometry can replace thousands of Feynman diagrams.">
+<meta name="theme-color" content="#070718">
+<meta property="og:title" content="Beyond Space-Time">
+<meta property="og:description" content="Drag a positive geometry and watch thousands of Feynman diagrams collapse into one shape.">
+<meta property="og:image" content="https://forrest-jones.github.io/beyond-spacetime/social.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,20 52,52 12,52 6,20' fill='%237c5cff' stroke='%2300e5ff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Beyond Space-Time home">
+    <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><polygon points="32,4 58,20 52,52 12,52 6,20" fill="none" stroke="url(#g)" stroke-width="4"/><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#b44cff"/></linearGradient></defs></svg>
+    <span>Beyond&nbsp;Space-Time</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#story">Story</a><a href="#explore">Explore</a><a href="#count">Count</a><a href="#jewel">Jewel</a><a href="#ideas">Ideas</a><a href="#glossary">Glossary</a>
+  </nav>
+</header>
+
+<main id="main">
+<section id="hero" class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">An interactive field guide to positive geometry</p>
+    <h1>“Space-time is doomed.”<br><span class="grad">Meet the shapes that might replace it.</span></h1>
+    <p class="lede">In 2013, physicists Nima Arkani-Hamed and Jaroslav Trnka described the <strong>amplituhedron</strong>: a geometric object whose “volume” gives the odds of particles scattering, in one idealized theory, with no reference to space-time or Feynman diagrams. This app lets you play with the mathematical idea behind it.</p>
+    <div class="cta">
+      <a class="btn primary" href="#story">Start the 5-step story</a>
+      <a class="btn ghost" href="#explore">Jump to the explorer</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <canvas id="polytope" width="520" height="520" role="img" aria-label="A slowly rotating cyclic polytope: a 3D positive geometry built from points on the moment curve."></canvas>
+    <p class="caption">A rotating cyclic polytope: vertices on the curve (t, t², t³). Ordered points like these are the building blocks of positive geometries.</p>
+  </div>
+</section>
+
+<section id="story" class="panel" aria-labelledby="story-h">
+  <h2 id="story-h"><span class="num">01</span> The story in five steps</h2>
+  <div class="story" id="storyBox">
+    <div class="steps" role="tablist" aria-label="Story steps"></div>
+    <article class="step-card" id="stepCard" role="tabpanel" aria-live="polite"></article>
+    <div class="step-nav">
+      <button class="btn ghost" id="prevStep" type="button">← Back</button>
+      <span id="stepCount" class="muted"></span>
+      <button class="btn primary" id="nextStep" type="button">Next →</button>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="panel" aria-labelledby="explore-h">
+  <h2 id="explore-h"><span class="num">02</span> Positive geometry explorer</h2>
+  <p class="intro">Below is the simplest positive geometry: a convex polygon. Every way of chopping it into triangles gives the <em>same</em> answer, the way different BCFW recursion terms add up to the same amplitude. Drag the corners. Drag the pink <strong>reference point Y</strong> outside the shape and some triangles turn negative, yet the total never changes: the extra edges are “spurious” and cancel, exactly as spurious poles cancel between BCFW terms.</p>
+  <div class="explorer">
+    <div class="stage">
+      <canvas id="geo" width="720" height="560" tabindex="0" aria-label="Interactive polygon. Drag points with mouse or touch. Keyboard: Tab to focus, N to select next point, arrow keys to move it."></canvas>
+      <div class="stage-hint" id="hint">Drag the points · Keyboard: N selects a point, arrows move it</div>
+    </div>
+    <aside class="controls" aria-label="Explorer controls">
+      <fieldset>
+        <legend>Triangulation</legend>
+        <label><input type="radio" name="tri" value="fan" checked> Fan from a corner</label>
+        <label><input type="radio" name="tri" value="ext"> From reference point Y</label>
+        <label class="range">Fan corner <input id="fanK" type="range" min="0" max="5" value="0" aria-label="Fan corner"><output id="fanKout">1</output></label>
+      </fieldset>
+      <label class="range">Corners (n) <input id="nPts" type="range" min="3" max="10" value="6" aria-label="Number of corners"><output id="nOut">6</output></label>
+      <div class="btnrow">
+        <button class="btn small" id="regular" type="button">Regular</button>
+        <button class="btn small" id="shuffle" type="button">Random convex</button>
+        <button class="btn small" id="animate" type="button" aria-pressed="false">▶ Wiggle</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="kv"><span>Positivity</span><b id="posOut">—</b></div>
+        <div class="kv"><span>Triangles</span><b id="triOut">—</b></div>
+        <div class="kv"><span>Signed sum of pieces</span><b id="sumOut">—</b></div>
+        <div class="kv"><span>True area</span><b id="areaOut">—</b></div>
+        <div class="terms" id="termsOut" aria-label="Individual triangle areas"></div>
+        <hr>
+        <div class="kv"><span>Canonical form Ω at cursor</span><b id="omegaOut">move cursor</b></div>
+        <div class="kv small-kv"><span>…via every fan &amp; via Y</span><b id="omegaAgree">—</b></div>
+      </div>
+      <details class="why">
+        <summary>What am I looking at?</summary>
+        <p><b>Positivity:</b> write each corner as Z<sub>i</sub> = (1, x<sub>i</sub>, y<sub>i</sub>). The shape is convex exactly when every ordered 3×3 determinant ⟨i j k⟩ with i&lt;j&lt;k is positive. The amplituhedron is defined by the same kind of positivity condition, on the positive Grassmannian.</p>
+        <p><b>Canonical form:</b> each positive geometry has a unique function Ω with simple poles only on its boundary edges. For a triangle it is ⟨abc⟩²/(⟨Yab⟩⟨Ybc⟩⟨Yca⟩). Summing it over any triangulation gives the same Ω: the internal edges' poles cancel. For the amplituhedron, Ω <em>is</em> the scattering amplitude.</p>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<section id="count" class="panel" aria-labelledby="count-h">
+  <h2 id="count-h"><span class="num">03</span> Feynman diagrams vs. one shape</h2>
+  <p class="intro">To compute how n gluons scatter at tree level, textbook Feynman rules make you sum every diagram. The count explodes. Recursion (BCFW) needs only a handful of terms, and in the geometric picture they are just pieces of a single shape.</p>
+  <div class="counter">
+    <label class="range big">Gluons (n) <input id="gN" type="range" min="4" max="10" value="6" aria-label="Number of gluons"><output id="gNout">6</output></label>
+    <div class="cards3">
+      <div class="stat"><span class="stat-label">Feynman diagrams</span><b id="fd" class="stat-num">220</b><span class="muted">tree-level count (Dixon 1996)</span></div>
+      <div class="stat"><span class="stat-label">BCFW terms (NMHV)</span><b id="bcfw" class="stat-num">3</b><span class="muted">Narayana count, N=4 SYM</span></div>
+      <div class="stat glow"><span class="stat-label">Geometries</span><b class="stat-num">1</b><span class="muted">the amplituhedron</span></div>
+    </div>
+    <canvas id="bars" width="900" height="300" role="img" aria-label="Logarithmic bar chart comparing Feynman diagrams, BCFW terms, and one geometry."></canvas>
+    <p class="note">In 1985 Parke &amp; Taylor ground through a 6-gluon calculation with hundreds of diagrams, and the simplest amplitudes collapsed to a <em>one-line</em> formula. That surprising simplicity is the thread that led to the amplituhedron. Counts: Dixon, <a href="https://arxiv.org/abs/hep-ph/9601359" target="_blank" rel="noopener">hep-ph/9601359</a>. BCFW terms for NMHV: C(n−3, 2).</p>
+  </div>
+</section>
+
+<section id="jewel" class="panel" aria-labelledby="jewel-h">
+  <h2 id="jewel-h"><span class="num">04</span> What the “jewel” really claims</h2>
+  <div class="grid2">
+    <div class="card ok">
+      <h3>Established mathematics &amp; physics</h3>
+      <ul>
+        <li>For planar <b>N=4 super Yang-Mills</b> (an idealized cousin of the theory of quarks and gluons), scattering amplitudes equal the canonical form of the amplituhedron (Arkani-Hamed &amp; Trnka, 2013).</li>
+        <li>Locality and unitarity, normally baked in via space-time, <em>emerge</em> from positivity of the geometry.</li>
+        <li>Related positive geometries (associahedron, cosmological polytopes) now describe other theories too.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>Still open</h3>
+      <ul>
+        <li>Our real world is not N=4 SYM. No amplituhedron is known yet for the full Standard Model or for gravity.</li>
+        <li>“Space-time is doomed” is a research <em>program</em> (Arkani-Hamed’s phrase): the goal is to derive space-time as emergent, not a proven result.</li>
+        <li>The tree-level amplituhedron is proven; loop-level and beyond-planar pictures are active work.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ideas" class="panel" aria-labelledby="ideas-h">
+  <h2 id="ideas-h"><span class="num">05</span> Interpretation: Donald Hoffman’s take</h2>
+  <div class="card interp">
+    <p class="tag">Philosophical interpretation · not established physics</p>
+    <p>Cognitive scientist <b>Donald Hoffman</b> argues that evolution shapes perception for fitness, not truth (his “Fitness-Beats-Truth” theorem), so space-time may be a user interface, like desktop icons, rather than reality itself. He points to the amplituhedron as physicists independently finding structures “beyond” space-time, and proposes a theory of <em>conscious agents</em> underneath them.</p>
+    <p>Physicists who work on positive geometry do not, in general, endorse that conclusion. Treat it as a provocative idea to debate, and judge it on the evidence.</p>
+  </div>
+</section>
+
+<section id="glossary" class="panel" aria-labelledby="glossary-h">
+  <h2 id="glossary-h"><span class="num">06</span> Glossary</h2>
+  <label class="search"><span class="sr">Filter glossary</span><input id="gq" type="search" placeholder="Filter terms… (e.g. BCFW)"></label>
+  <dl id="glist" class="glossary"></dl>
+</section>
+
+<section id="sources" class="panel" aria-labelledby="sources-h">
+  <h2 id="sources-h"><span class="num">07</span> Sources</h2>
+  <ol class="sources">
+    <li>N. Arkani-Hamed &amp; J. Trnka, “The Amplituhedron,” <i>JHEP</i> 10 (2014) 030. <a href="https://arxiv.org/abs/1312.2007" target="_blank" rel="noopener">arXiv:1312.2007</a></li>
+    <li>N. Arkani-Hamed, J. Bourjaily, F. Cachazo, A. Goncharov, A. Postnikov, J. Trnka, <i>Grassmannian Geometry of Scattering Amplitudes</i>, Cambridge UP (2016). <a href="https://arxiv.org/abs/1212.5605" target="_blank" rel="noopener">arXiv:1212.5605</a></li>
+    <li>N. Arkani-Hamed, Y. Bai, T. Lam, “Positive Geometries and Canonical Forms,” <i>JHEP</i> 11 (2017) 039. <a href="https://arxiv.org/abs/1703.04541" target="_blank" rel="noopener">arXiv:1703.04541</a></li>
+    <li>R. Britto, F. Cachazo, B. Feng, E. Witten, “Direct Proof of Tree-Level Recursion Relation in Yang-Mills Theory,” <i>PRL</i> 94 (2005) 181602. <a href="https://arxiv.org/abs/hep-th/0501052" target="_blank" rel="noopener">hep-th/0501052</a></li>
+    <li>S. Parke &amp; T. Taylor, “Amplitude for n-Gluon Scattering,” <i>PRL</i> 56 (1986) 2459.</li>
+    <li>L. Dixon, “Calculating Scattering Amplitudes Efficiently,” TASI 1995. <a href="https://arxiv.org/abs/hep-ph/9601359" target="_blank" rel="noopener">hep-ph/9601359</a></li>
+    <li>N. Wolchover, “A Jewel at the Heart of Quantum Physics,” <i>Quanta Magazine</i> (2013). <a href="https://www.quantamagazine.org/physicists-discover-geometry-underlying-particle-physics-20130917/" target="_blank" rel="noopener">quantamagazine.org</a></li>
+    <li>C. Prakash, K. Stephens, D. Hoffman, M. Singh, C. Fields, “Fitness Beats Truth in the Evolution of Perception,” <i>Acta Biotheoretica</i> 69 (2021) 319–341.</li>
+    <li>D. Hoffman, <i>The Case Against Reality</i>, W. W. Norton (2019).</li>
+  </ol>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Built by <b>Forrest Jones</b> · Open source (MIT) · Plain HTML, CSS &amp; JavaScript, no tracking.</p>
+  <p class="muted">A learning tool: simplified for intuition, linked to the primary papers for the real math.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

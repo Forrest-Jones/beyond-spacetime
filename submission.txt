@@ -1,0 +1,15 @@
+TITLE
+Beyond Space-Time: Play With the Shapes That Compute Particle Physics
+
+SHORT DESCRIPTION (<=500 chars)
+Physicists found a geometric shape, the amplituhedron, that computes particle collisions without Feynman diagrams or space-time. Beyond Space-Time makes it playable: drag a positive geometry and watch negative “spurious” pieces cancel live, slide from 220 to 10.5 million Feynman diagrams collapsing into one shape, and follow a 5-step story. Scientifically honest, with cited papers, proven vs. open claims, and a glossary. Free, open source, mobile-friendly.
+(460 characters)
+
+PITCH (1 paragraph)
+When Donald Hoffman says "space-time is doomed," he is pointing at one of the strangest results in modern physics: Arkani-Hamed and Trnka's amplituhedron, a shape built purely from positivity whose "volume" gives the odds of particles scattering, replacing pages of Feynman diagrams. Most people meet this idea as a 30-second reel and walk away with hype. Beyond Space-Time lets them touch the real math instead. In the Positive Geometry Explorer you drag a polygon, the simplest positive geometry, and re-triangulate it from any corner or from an outside point. Negative "spurious" triangles appear, yet the total, and the canonical form at your cursor, never change: the same cancellation that makes BCFW recursion work. A live counter shows 10,525,900 diagrams for 10 gluons against a handful of recursion terms and one geometry. A 5-step story, a "proven vs. open" panel, a clearly labeled section on Hoffman's interpretation, a searchable glossary and nine primary sources make it accurate and easy to follow. It is a fast, accessible, dependency-free web app that runs on any phone, and it is open source under the MIT license.
+
+LINKS
+Live: https://forrest-jones.github.io/beyond-spacetime/
+Code: https://github.com/Forrest-Jones/beyond-spacetime
+Cover: cover.png (1800x1200) · Social: social.png (1200x630)
+Author: Forrest Jones
